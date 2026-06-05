@@ -15,25 +15,22 @@ The game uses moving world objects while the player stays near a fixed camera po
 
 ## Requirements
 
-- Python 3.10 or newer recommended
-- Ursina Engine
+- Python 3.9 or newer
+- Ursina Engine 5.2.0
+- Panda3D and macOS helper packages from `requirements.txt`
 
 Install dependencies:
 
 ```bash
-python -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
-Or install Ursina directly:
-
-```bash
-python -m pip install ursina
-```
+Use the requirements file instead of installing `ursina` alone. On macOS, Ursina may need `screeninfo` and Python 3.9-compatible PyObjC packages.
 
 ## Run
 
 ```bash
-python main.py
+python3 main.py
 ```
 
 ## Controls
@@ -57,10 +54,11 @@ python main.py
 
 ## Troubleshooting
 
-- `Ursina is required`: run `python -m pip install ursina`.
-- Window opens black or crashes: update graphics drivers and try `python -m pip install --upgrade ursina panda3d`.
-- `pip` installs into the wrong Python: use `python -m pip ...` instead of plain `pip`.
+- `Ursina is required`: run `python3 -m pip install -r requirements.txt`.
+- Window opens black or crashes: update graphics drivers and reinstall with `python3 -m pip install -r requirements.txt`.
+- `pip` installs into the wrong Python: use `python3 -m pip ...` instead of plain `pip`.
 - macOS blocks the graphics window: run from Terminal or PyCharm and allow Python permissions if prompted.
+- Panda3D prints `Invalid integer value for ConfigVariable win-size`: this is a noisy macOS/Ursina startup warning and the game can still run.
 - High score does not save: check that the project folder is writable. The score file is `high_score.json`.
 
 ## How To Split Into Modules Later
